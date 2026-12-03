@@ -6,6 +6,9 @@ export interface Personagem {
     ataque: number;
     crítico?: number;
     pocoes?: number;
+    nivel?: number;
+    Xp: number;
+    XpNecessaria?: number;
 }
 
 export let jogador: Personagem = {
@@ -14,21 +17,26 @@ export let jogador: Personagem = {
     vidaMaxima: 100,
     ataque: 20,
     crítico: 20,
-    pocoes: 3
+    pocoes: 3,
+    nivel: 1,
+    Xp: 0,
+    XpNecessaria: 100
 };
 
 export let goblin: Personagem = {
     nome: "Goblin",
     vida: 40,
     vidaMaxima: 40,
-    ataque: 10
+    ataque: 10,
+    Xp: 20
 }
 
 export let orc: Personagem = {
     nome: "Orc",
     vida: 70,
     vidaMaxima: 70,
-    ataque: 15
+    ataque: 15,
+    Xp: 25
 }
 
 export let dragao: Personagem = {
@@ -36,6 +44,7 @@ export let dragao: Personagem = {
     vida: 120,
     vidaMaxima: 120,
     ataque: 20,
+    Xp: 45
 }
 
 // Função para atacar um personagem
