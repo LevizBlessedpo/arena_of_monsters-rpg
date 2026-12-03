@@ -1,6 +1,7 @@
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { atacar, goblin, jogador, orc, dragao, usarPocao } from "./index.js";
+import { ganharExperiencia } from "./experiencia.js";
 
 const terminal = createInterface({ input: stdin, output: stdout });
 
@@ -32,6 +33,7 @@ while (escolha !== "4" && batalhaAtiva) {
 
       if (inimigoAtual.vida <= 0) {
         console.log(`${inimigoAtual.nome} foi derrotado!`);
+        ganharExperiencia(jogador, 20, inimigoAtual);
 
         indiceInimigo++;
 
@@ -60,7 +62,7 @@ while (escolha !== "4" && batalhaAtiva) {
 
     case "3":
       console.log(
-        `Stats do jogador: Nome: ${jogador.nome}, Vida: ${jogador.vida}/${jogador.vidaMaxima}, Ataque: ${jogador.ataque}, Crítico: ${jogador.crítico || 0}%, Poções: ${jogador.pocoes || 0}`,
+        `Stats do jogador: Nome: ${jogador.nome}, Vida: ${jogador.vida}/${jogador.vidaMaxima}, Ataque: ${jogador.ataque}, Crítico: ${jogador.crítico || 0}%, Poções: ${jogador.pocoes || 0}, Xp atual: ${jogador.Xp}`,
       );
 
       if (inimigoAtual) {
