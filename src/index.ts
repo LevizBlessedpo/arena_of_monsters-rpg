@@ -6,7 +6,7 @@ export interface Personagem {
     ataque: number;
     crítico?: number;
     pocoes?: number;
-    nivel?: number;
+    nivel: number;
     Xp: number;
     XpNecessaria?: number;
 }
@@ -28,6 +28,7 @@ export let goblin: Personagem = {
     vida: 40,
     vidaMaxima: 40,
     ataque: 10,
+    nivel: 1,
     Xp: 20
 }
 
@@ -36,6 +37,7 @@ export let orc: Personagem = {
     vida: 70,
     vidaMaxima: 70,
     ataque: 15,
+    nivel: 5,
     Xp: 25
 }
 
@@ -44,7 +46,8 @@ export let dragao: Personagem = {
     vida: 120,
     vidaMaxima: 120,
     ataque: 20,
-    Xp: 45
+    nivel: 10,
+    Xp: 55
 }
 
 // Função para atacar um personagem
