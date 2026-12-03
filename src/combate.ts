@@ -2,6 +2,7 @@ import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { atacar, goblin, jogador, orc, dragao, usarPocao } from "./index.js";
 import { ganharExperiencia } from "./experiencia.js";
+import { subirNivel } from "./experiencia.js";
 
 const terminal = createInterface({ input: stdin, output: stdout });
 
@@ -33,7 +34,9 @@ while (escolha !== "4" && batalhaAtiva) {
 
       if (inimigoAtual.vida <= 0) {
         console.log(`${inimigoAtual.nome} foi derrotado!`);
-        ganharExperiencia(jogador, 20, inimigoAtual);
+        ganharExperiencia(jogador, inimigoAtual.Xp, inimigoAtual);
+        subirNivel(jogador, 100);
+
 
         indiceInimigo++;
 
