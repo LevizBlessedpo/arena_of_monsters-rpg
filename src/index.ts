@@ -4,54 +4,103 @@ export interface Personagem {
     vida: number;
     vidaMaxima: number;
     ataque: number;
-    crítico?: number;
-    pocoes?: number;
     nivel: number;
-    Xp: number;
-    XpNecessaria?: number;
+    xp: number;
 }
 
-export let jogador: Personagem = {
+export interface Jogador extends Personagem {
+    critico?: number;
+    pocoes?: number;
+    estoqueDeDinheiro: number;
+    xpNecessaria?: number;
+}
+
+export interface Inimigo extends Personagem {
+    valorDeDerrota: number;
+}
+
+export interface Item {
+    nomeDoItem: string;
+    precoDoItem: number;
+    vidaRecuperada?: number;
+    buffDeDano?: number;
+}
+
+export const pocaoV1: Item = {
+    nomeDoItem: "Poção de Cura V1",
+    precoDoItem: 15,
+    vidaRecuperada: 15
+}
+
+export const pocaoV2: Item = {
+    nomeDoItem: "Poção de Cura V2",
+    precoDoItem: 20,
+    vidaRecuperada: 20
+}
+
+export const pocaoV3: Item = {
+    nomeDoItem: "Poção de Cura V3",
+    precoDoItem: 25,
+    vidaRecuperada: 25
+}
+
+export const buff1: Item = {
+    nomeDoItem: "Buff de Lazo",
+    precoDoItem: 20,
+    buffDeDano: 25
+}
+
+export const buff2: Item = {
+    nomeDoItem: "Strings Power",
+    precoDoItem: 25,
+    buffDeDano: 30
+}
+
+export let jogador: Jogador = {
     nome: "Cavaleiro de Hojak",
     vida: 70,
     vidaMaxima: 100,
     ataque: 20,
-    crítico: 20,
+    critico: 20,
     pocoes: 3,
     nivel: 1,
-    Xp: 0,
-    XpNecessaria: 100
+    xp: 0,
+    xpNecessaria: 100,
+    estoqueDeDinheiro: 5
 };
 
-export let goblin: Personagem = {
+export let goblin: Inimigo = {
     nome: "Goblin",
     vida: 40,
     vidaMaxima: 40,
     ataque: 10,
     nivel: 1,
-    Xp: 20
+    xp: 20,
+    valorDeDerrota: 10
 }
 
-export let orc: Personagem = {
+export let orc: Inimigo = {
     nome: "Orc",
     vida: 70,
     vidaMaxima: 70,
     ataque: 15,
     nivel: 5,
-    Xp: 25
+    xp: 25,
+    valorDeDerrota: 20
 }
 
-export let dragao: Personagem = {
+export let dragao: Inimigo = {
     nome: "Dragão",
     vida: 120,
     vidaMaxima: 120,
     ataque: 20,
     nivel: 10,
-    Xp: 55
+    xp: 55,
+    valorDeDerrota: 35
 }
 
 // Função para atacar um personagem
-export function atacar(atacante: Personagem, defensor: Personagem): void {
+export function atacar(atacante: Jogador | Inimigo, defensor: Inimigo | Jogador): void {
     if (atacante.vida <= 0) {
         console.log(`${atacante.nome} não pode atacar porque está morto.`);
         return;
@@ -63,8 +112,11 @@ export function atacar(atacante: Personagem, defensor: Personagem): void {
     }
 
     let dano = atacante.ataque;
+    let chanceCritico = 0;
 
-    const chanceCritico = (atacante.crítico || 0) / 100;
+    if ("critico" in atacante) {
+        chanceCritico = (atacante.critico || 0) / 100;
+    }
 
     if (Math.random() < chanceCritico) {
         dano *= 2;
@@ -78,7 +130,7 @@ export function atacar(atacante: Personagem, defensor: Personagem): void {
 }
 
 // Função para usar poção
-export function usarPocao(jogador: Personagem): void {
+export function usarPocao(jogador: Jogador): void {
 
     if (jogador.vida <= 0) {
         console.log(`${jogador.nome} não pode usar poção porque está morto.`);
@@ -109,7 +161,7 @@ export function usarPocao(jogador: Personagem): void {
 }
 
 // Função reponsável por iniciar a batalha entre dois personagens
-export function IniciarBatalha(jogador: Personagem, inimigo: Personagem): void {
+export function IniciarBatalha(jogador: Jogador, inimigo: Inimigo): void {
     console.log(`A batalha entre ${jogador.nome} e ${inimigo.nome} começou!`);
 
     // Loop de batalha
@@ -127,5 +179,14 @@ export function IniciarBatalha(jogador: Personagem, inimigo: Personagem): void {
             console.log(`${jogador.nome} foi derrotado!`);
             break;
         }
+    }
+}
+
+// função responsável pelo controle de dinheiro do jogador
+export function sistemaDinheiro(jogador: Jogador, inimigo: Inimigo): void {
+    if (inimigo.vida === 0) {
+        jogador.estoqueDeDinheiro += inimigo.valorDeDerrota;
+        console.log(`O jogador derrotou ${inimigo.nome} e recebeu ${inimigo.valorDeDerrota} Espólios`);
+        console.log(`O jogador possui agora ${jogador.estoqueDeDinheiro} de Espólios`);
     }
 }
