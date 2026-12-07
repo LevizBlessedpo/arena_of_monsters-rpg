@@ -4,9 +4,9 @@ export function ganharExperiencia(jogador: Personagem, XpGanha: number, inimigo:
     if (inimigo.vida === 0) {
         jogador.xp += XpGanha;
         console.log(
-            `O jogador recebeu ${XpGanha} de XP! Por derrotar ${inimigo.nome}`,
+            `\n[XP] ${jogador.nome} recebeu +${XpGanha} de XP por derrotar ${inimigo.nome}.`,
         );
-        console.log(`O jogador possui agora ${jogador.xp} de Xp!`);
+        console.log(`     XP atual: ${jogador.xp}`);
     }
 }
 
@@ -18,9 +18,11 @@ export function subirNivel(jogador: Personagem, xpNecessaria: number): void {
     while (jogador.xp >= xpNecessaria) {
         jogador.nivel += 1;
         jogador.xp = jogador.xp - xpNecessaria;
-        console.log(`O jogador recebeu 1 nivel e agora é nivel: ${jogador.nivel}`);
-        console.log(`O Xp necessário para subir de nivel é: ${xpNecessaria}`);
-        console.log(`O jogador possui ${jogador.xp} de XP!`);
+        console.log(`\n==========================================`);
+        console.log(`LEVEL UP! ${jogador.nome} subiu para o nivel ${jogador.nivel}!`);
+        console.log(`XP necessario para o proximo nivel: ${xpNecessaria}`);
+        console.log(`XP restante: ${jogador.xp}`);
+        console.log(`==========================================\n`);
 
         if (jogador.nivel <= 5) {
             xpNecessaria = 100;

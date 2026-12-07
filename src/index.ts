@@ -102,12 +102,12 @@ export let dragao: Inimigo = {
 // Função para atacar um personagem
 export function atacar(atacante: Jogador | Inimigo, defensor: Inimigo | Jogador): void {
     if (atacante.vida <= 0) {
-        console.log(`${atacante.nome} não pode atacar porque está morto.`);
+        console.log(`\n${atacante.nome} não pode atacar porque está morto.`);
         return;
     }
 
     if (defensor.vida <= 0) {
-        console.log(`${defensor.nome} já está morto.`);
+        console.log(`\n${defensor.nome} já está morto.`);
         return;
     }
 
@@ -120,30 +120,32 @@ export function atacar(atacante: Jogador | Inimigo, defensor: Inimigo | Jogador)
 
     if (Math.random() < chanceCritico) {
         dano *= 2;
-        console.log("Ataque crítico!");
+        console.log("\n[CRITICO] Ataque crítico!");
+    } else {
+        console.log("");
     }
 
     defensor.vida = Math.max(0, defensor.vida - dano); // retorna o valor máximo entre 0 e a vida atual do defensor menos o dano causado
 
     console.log(`${atacante.nome} atacou ${defensor.nome} e causou ${dano} de dano.`);
-    console.log(`${defensor.nome} agora tem ${defensor.vida} de vida.`);
+    console.log(`Vida de ${defensor.nome}: ${defensor.vida}/${defensor.vidaMaxima}`);
 }
 
 // Função para usar poção
 export function usarPocao(jogador: Jogador): void {
 
     if (jogador.vida <= 0) {
-        console.log(`${jogador.nome} não pode usar poção porque está morto.`);
+        console.log(`\n${jogador.nome} não pode usar poção porque está morto.`);
         return;
     }
 
     if (!jogador.pocoes || jogador.pocoes <= 0) {
-        console.log(`${jogador.nome} não tem poções para usar.`);
+        console.log(`\n${jogador.nome} não tem poções para usar.`);
         return;
     }
 
     if (jogador.vida >= jogador.vidaMaxima) {
-        console.log(`${jogador.nome} já está com a vida cheia.`);
+        console.log(`\n${jogador.nome} já está com a vida cheia (${jogador.vida}/${jogador.vidaMaxima}).`);
         return;
     }
 
@@ -155,28 +157,29 @@ export function usarPocao(jogador: Jogador): void {
 
     jogador.pocoes--;
 
-    console.log(`${jogador.nome} usou uma poção e recuperou ${jogador.vida - vidaAntes} de vida.`);
-    console.log(`${jogador.nome} agora tem ${jogador.vida} de vida.`);
-    console.log(`${jogador.nome} agora tem ${jogador.pocoes} poções restantes.`);
+    console.log(`\n[POCAO] ${jogador.nome} usou uma poção e recuperou +${jogador.vida - vidaAntes} de vida.`);
+    console.log(`        Vida atual: ${jogador.vida}/${jogador.vidaMaxima} | Poções restantes: ${jogador.pocoes}`);
 }
 
 // Função reponsável por iniciar a batalha entre dois personagens
 export function IniciarBatalha(jogador: Jogador, inimigo: Inimigo): void {
-    console.log(`A batalha entre ${jogador.nome} e ${inimigo.nome} começou!`);
+    console.log(`\n==========================================`);
+    console.log(`BATALHA: ${jogador.nome} vs ${inimigo.nome}`);
+    console.log(`==========================================`);
 
     // Loop de batalha
     while (jogador.vida > 0 && inimigo.vida > 0) {
         atacar(jogador, inimigo);
 
         if (inimigo.vida <= 0) {
-            console.log(`${inimigo.nome} foi derrotado!`);
+            console.log(`\n${inimigo.nome} foi derrotado!`);
             break;
         }
 
         atacar(inimigo, jogador);
 
         if (jogador.vida <= 0) {
-            console.log(`${jogador.nome} foi derrotado!`);
+            console.log(`\n${jogador.nome} foi derrotado!`);
             break;
         }
     }
@@ -186,7 +189,7 @@ export function IniciarBatalha(jogador: Jogador, inimigo: Inimigo): void {
 export function sistemaDinheiro(jogador: Jogador, inimigo: Inimigo): void {
     if (inimigo.vida === 0) {
         jogador.estoqueDeDinheiro += inimigo.valorDeDerrota;
-        console.log(`O jogador derrotou ${inimigo.nome} e recebeu ${inimigo.valorDeDerrota} Espólios`);
-        console.log(`O jogador possui agora ${jogador.estoqueDeDinheiro} de Espólios`);
+        console.log(`\n[ESPOLIOS] Você derrotou ${inimigo.nome} e recebeu +${inimigo.valorDeDerrota} Espólios.`);
+        console.log(`           Saldo atual: ${jogador.estoqueDeDinheiro} Espólios`);
     }
 }
