@@ -69,7 +69,6 @@ while (escolha !== "4" && batalhaAtiva) {
             while (!itemEscolhido) {
               const escolhaItem = await terminal.question("Qual item você deseja comprar? Digite seu numero correspondente: ");
               const indice = Number(escolhaItem) - 1;
-              const itemEscolhido = itensDisponiveis[indice];
 
               if (!itemEscolhido) {
                 console.log("\nOpção inválida!");
