@@ -19,6 +19,7 @@ export function mostrarMercador(jogador: Jogador, itensDisponiveis: Item[]): voi
 }
 
 export function gerarLoja() {
+    let estoqueCopia = [...estoqueMercador];
     let estoqueEmbaralhado = estoqueCopia.sort(() => Math.random() - 0.5);
 
     const min = 1;
