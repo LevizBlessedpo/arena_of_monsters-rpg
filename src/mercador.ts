@@ -9,13 +9,19 @@ let estoqueMercador: Item[] = [pocaoV1, pocaoV2, pocaoV3, buff1, buff2];
 let estoqueCopia = [...estoqueMercador];
 
 export function mostrarMercador(jogador: Jogador, itensDisponiveis: Item[]): void {
-    console.log("Boas vindas viajante!");
+    console.log(`\n==========================================`);
+    console.log(`MERCADOR - Boas-vindas, viajante!`);
+    console.log(`==========================================`);
 
     for(const item of itensDisponiveis) {
-        console.log(`Os itens disponiveis para a compra são ${item.nomeDoItem} - ${item.precoDoItem} Espólios`);
+        itensDisponiveis.forEach((item, indice) => {
+            console.log(`${indice + 1} - ${item.nomeDoItem} - ${item.precoDoItem} Espólios`);
+        });
     }
 
-    console.log(`O jogador possui ${jogador.estoqueDeDinheiro} de Espólios!`);
+    console.log(`------------------------------------------`);
+    console.log(`Seus Espólios: ${jogador.estoqueDeDinheiro}`);
+    console.log(`==========================================\n`);
 }
 
 export function gerarLoja() {
@@ -34,7 +40,7 @@ export async function comprarItem(jogador: Jogador, itemEscolhido: Item, itensDi
     let escolhaCompra = "";
 
     while (escolhaCompra !== "2") {
-        escolhaCompra = await terminal.question("Tem certeza que deseja comprar esse item? 1 - S, 2 - N");
+        escolhaCompra = await terminal.question("\nTem certeza que deseja comprar esse item? (1 - Sim / 2 - Não): ");
 
         switch(escolhaCompra) {
             case "1":
@@ -47,19 +53,21 @@ export async function comprarItem(jogador: Jogador, itemEscolhido: Item, itensDi
                     if(indice !== -1) {
                         itensDisponiveis.splice(indice, 1);
                     } else {
-                        console.log(`Item não encontrado!`);
+                        console.log(`\nItem não encontrado!`);
                     }
 
-                    console.log(`Você comprou o item ${itemEscolhido.nomeDoItem} e agora possui ${jogador.estoqueDeDinheiro} de Espólios`);
+                    console.log(`\n[COMPRA] Você comprou ${itemEscolhido.nomeDoItem}.`);
+                    console.log(`         Espólios restantes: ${jogador.estoqueDeDinheiro}\n`);
                     
                     if (itensDisponiveis.length === 0) {
 
-                        console.log(`Não há itens para serem comprados!`);
+                        console.log(`Não há mais itens disponíveis na loja.`);
 
                     } else {
 
+                        console.log(`Itens disponíveis para compra:`);
                         for(const itens of itensDisponiveis) {
-                            console.log(`Os itens disponíveis para a compra são: ${itens.nomeDoItem} - ${itens.precoDoItem} Espólios`);
+                            console.log(`- ${itens.nomeDoItem} : ${itens.precoDoItem} Espólios`);
                         }
 
                     }
@@ -68,7 +76,7 @@ export async function comprarItem(jogador: Jogador, itemEscolhido: Item, itensDi
                     return;
 
                 } else {
-                    console.log(`Você não possui espólios suficientes para comprar este item!`);
+                    console.log(`\nVocê não possui espólios suficientes para comprar este item!`);
                     break;
 
                 }
@@ -76,7 +84,7 @@ export async function comprarItem(jogador: Jogador, itemEscolhido: Item, itensDi
             case "2":
                 break;
                 default:
-                    console.log(`Ação inválida`);
+                    console.log(`\nAção inválida.`);
                     break;
         }
     }
