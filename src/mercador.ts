@@ -13,11 +13,10 @@ export function mostrarMercador(jogador: Jogador, itensDisponiveis: Item[]): voi
     console.log(`MERCADOR - Boas-vindas, viajante!`);
     console.log(`==========================================`);
 
-    for(const item of itensDisponiveis) {
-        itensDisponiveis.forEach((item, indice) => {
-            console.log(`${indice + 1} - ${item.nomeDoItem} - ${item.precoDoItem} Espólios`);
-        });
-    }
+    
+    itensDisponiveis.forEach((item, indice) => {
+        console.log(`${indice + 1} - ${item.nomeDoItem} - ${item.precoDoItem} Espólios`);
+    });
 
     console.log(`------------------------------------------`);
     console.log(`Seus Espólios: ${jogador.estoqueDeDinheiro}`);
